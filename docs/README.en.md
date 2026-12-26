@@ -28,4 +28,4 @@ These checks cover the portfolio package only. They do not validate institutiona
 
 Diego Vitor Lopes Gonçalves Souza — education, software development and process automation. Developed in the context of work at IEMA's English Language Unit. This portfolio is not an official application channel. Real student records and production credentials are excluded. A redistribution license has not yet been selected.
 
-[Português](../README.md) · [Architecture](ARCHITECTURE.md) · [Recovery checklist](RECOVERY.md)
+[Português](../README.pt-BR.md) · [Architecture](ARCHITECTURE.md) · [Recovery checklist](RECOVERY.md)

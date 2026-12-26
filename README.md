@@ -1,43 +1,45 @@
-<p align="center"><img src="docs/assets/cover.svg" alt="School Diplomacy Clubs — tecnologia para conectar escolas e acompanhar cada etapa" width="100%"></p>
+<p align="center"><img src="docs/assets/cover.svg" alt="School Diplomacy Clubs: technology to connect schools and follow each step" width="100%"></p>
 
-# School Diplomacy Clubs · Portal SDC
+# School Diplomacy Clubs · SDC Portal
 
-**Gestão educacional para transformar intercâmbio cultural em uma operação acompanhável.**
+English | [Português](README.pt-BR.md)
 
-O Portal SDC reúne acompanhamento de estudantes, situação documental e ferramentas de apoio pedagógico para a coordenação do School Diplomacy Clubs no IEMA, Maranhão. O projeto conecta a experiência de gestão educacional de **Diego Vitor Lopes Gonçalves Souza** à construção de software para uma demanda institucional real.
+**Education management that turns cultural exchange into an operation people can follow.**
 
-[Explorar a demonstração](#experimentar) · [Estudo de caso](docs/CASE_STUDY.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Estado do código](docs/RECOVERY.md) · [English](docs/README.en.md)
+The SDC Portal brings together student follow-up, document status and teaching support tools for the team coordinating School Diplomacy Clubs at IEMA, in Maranhão, Brazil. It connects **Diego Vitor Lopes Gonçalves Souza**'s experience in education management with building software for a real institutional need.
 
-> **Estado deste repositório:** os 24 arquivos da versão 18 do Apps Script foram importados, incluindo a interface identificada como 2.2. Configuração institucional removida do código público, demonstração isolada e 9 testes locais aprovados. A cópia requer configuração e homologação antes de uma nova implantação. [Guia de instalação](docs/SETUP.md).
+[Explore the demo](#try-it) · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/ARCHITECTURE.md) · [Code status](docs/RECOVERY.md) · [Short summary](docs/README.en.md)
 
-## O problema
+> **Repository status:** the 24 files of Apps Script version 18 have been imported, including the interface labelled 2.2. Institutional settings were removed from the public code, the demo is isolated and 9 local tests pass. This copy needs configuration and acceptance testing before any new deployment. [Setup guide](docs/SETUP.md).
 
-Coordenar clubes de diferentes escolas exige responder a perguntas simples com dados espalhados: quem continua no programa? Qual documento foi recebido? Qual assinatura já foi conferida? Que escola precisa de acompanhamento?
+## The problem
 
-O portal organiza essas informações em uma interface comum e distingue **cadastro**, **recebimento documental** e **validação humana**. Essa separação evita tratar um arquivo recebido como uma autorização automaticamente aprovada.
+Coordinating clubs in different schools means answering simple questions with scattered data: who is still in the programme? Which document has arrived? Which signature has been checked? Which school needs follow-up?
 
-## A solução em três frentes
+The portal organises this information in one interface and separates **registration**, **document receipt** and **human validation**. This keeps a received file from being treated as an automatically approved authorisation.
 
-| Gestão | Documentação | Apoio pedagógico |
+## The solution in three areas
+
+| Management | Documents | Teaching support |
 | --- | --- | --- |
-| Indicadores e consulta por escola, ID e nível CEFR | Triagem, vínculo com estudante e conferência de assinatura | Relatórios de situação e planos de aula estruturados |
-| Visão consolidada da continuidade | Decisões humanas com justificativa e auditoria no backend descrito | Integração prevista pela interface com Google Docs |
+| Indicators and search by school, ID and CEFR level | Triage, link to the student and signature check | Status reports and structured lesson plans |
+| Consolidated view of student continuity | Human decisions with a reason and an audit trail in the described backend | Google Docs integration planned in the interface |
 
-### O que você pode explorar aqui
+### What you can explore here
 
-- Dashboard com gráfico circular e quatro situações documentais.
-- Consulta de 24 participantes **inteiramente fictícios**, distribuídos em três escolas de demonstração.
-- Filtros combinados por escola, CEFR e ID.
-- Navegação pelos módulos e exemplos de triagem e assinatura já revisados.
-- Formulários de relatórios e planos de aula, com geração desativada no ambiente demonstrativo.
+- Dashboard with a circular chart and four document statuses.
+- Search across 24 **entirely fictional** participants in three demo schools.
+- Combined filters by school, CEFR level and ID.
+- Navigation through the modules, with reviewed triage and signature examples.
+- Report and lesson plan forms, with generation disabled in the demo.
 
-O motor e a interface do piloto B1 estão incluídos no código do servidor. Ele não representa certificação CEFR. O gerador de planos descrito no histórico utiliza modelos estruturados, sem dependência de IA paga.
+The engine and interface of the B1 pilot are included in the server code. It is not a CEFR certification. The lesson plan generator described in the project history uses structured templates and does not depend on paid AI.
 
-## Experimentar
+## Try it
 
-**Sem instalar nada:** baixe o projeto e abra `demo/index.html` no navegador. O arquivo é autossuficiente, não faz chamadas ao Google e não altera planilhas.
+**Without installing anything:** download the project and open `demo/index.html` in a browser. The file is self-contained, makes no calls to Google and changes no spreadsheets.
 
-**Para desenvolver:** use Node.js 22 ou superior. O pacote não tem dependências npm.
+**For development:** use Node.js 22 or newer. The package has no npm dependencies.
 
 ```sh
 npm run build:demo
@@ -45,52 +47,52 @@ npm run check
 npm test
 ```
 
-`src/Portal.html` é a interface recuperada para Apps Script. `demo/index.html` é gerado a partir dela com um adaptador local. Não copie o adaptador de demonstração para o ambiente institucional.
+`src/Portal.html` is the interface recovered for Apps Script. `demo/index.html` is generated from it with a local adapter. Do not copy the demo adapter into the institutional environment.
 
-## Arquitetura do sistema institucional
+## Architecture of the institutional system
 
 ```mermaid
 flowchart TD
-  A[Interface HTML e JavaScript] --> B[Google Apps Script]
-  B --> C[Google Sheets: cadastros e estados]
-  B --> D[Google Drive: documentos]
-  B --> E[Google Docs: relatórios e planos]
+  A[HTML and JavaScript interface] --> B[Google Apps Script]
+  B --> C[Google Sheets: records and statuses]
+  B --> D[Google Drive: documents]
+  B --> E[Google Docs: reports and plans]
 ```
 
-A interface usa `google.script.run` para chamar funções de servidor. O servidor inclui autorização por conta, controle de concorrência e auditoria. Os testes locais cobrem autorização e contratos selecionados; permissões e gravações reais devem ser homologadas em uma cópia de teste.
+The interface uses `google.script.run` to call server functions. The server includes per-account authorisation, concurrency control and auditing. Local tests cover authorisation and selected contracts; real permissions and writes must be accepted in a test copy.
 
-## Decisões que importam
+## Decisions that matter
 
-1. **Receber não é validar.** O fluxo distingue vínculo documental de conferência de assinatura.
-2. **Revisão humana explícita.** Aprovações pedem justificativa e confirmação; o servidor deve revalidar autorização e estado.
-3. **Operação acessível à equipe.** A arquitetura aproveita Sheets, Drive e Docs já presentes no trabalho institucional.
-4. **Portfólio reproduzível.** A demonstração usa dados sintéticos e bloqueia todas as operações de escrita.
+1. **Receiving is not validating.** The workflow separates linking a document from checking a signature.
+2. **Explicit human review.** Approvals ask for a reason and confirmation; the server must check authorisation and status again.
+3. **Accessible to the team.** The architecture builds on Sheets, Drive and Docs, which the institution already uses.
+4. **Reproducible portfolio.** The demo uses synthetic data and blocks every write operation.
 
-## Organização
+## Structure
 
-| Caminho | Conteúdo |
+| Path | Contents |
 | --- | --- |
-| `apps-script/` | 19 módulos originais, configuração nova, Index e manifesto |
-| `archive/v18/` | Três interfaces históricas, fora da implantação |
-| `src/Portal.html` | Snapshot dedicado à demonstração local |
-| `demo/` | Adaptador fictício e demonstração gerada |
-| `docs/` | Estudo de caso, arquitetura, contratos, recuperação e apresentação em inglês |
-| `scripts/` | Geração da demonstração e verificações estáticas |
-| `tests/` | Consistência dos exemplos e bloqueio de operações |
-| `.github/workflows/` | Verificação automatizada para futuros pushes e PRs |
+| `apps-script/` | 19 original modules, new configuration, Index and manifest |
+| `archive/v18/` | Three historical interfaces, not deployed |
+| `src/Portal.html` | Snapshot used for the local demo |
+| `demo/` | Fictional adapter and generated demo |
+| `docs/` | Case study, architecture, contracts, recovery and short English summary (mostly in Portuguese) |
+| `scripts/` | Demo build and static checks |
+| `tests/` | Consistency of the examples and blocking of operations |
+| `.github/workflows/` | Automated checks for future pushes and PRs |
 
-## Próximas entregas
+## Next steps
 
-- [x] Recuperar e identificar a origem da interface 2.2.
-- [x] Criar uma demonstração isolada e documentação de portfólio.
-- [x] Incorporar os 24 arquivos da versão 18: `.gs`, HTMLs e manifesto.
-- [ ] Validar o projeto integral em uma planilha de homologação.
-- [ ] Evoluir o painel de pendências por escola e a lista de participantes autorizados.
+- [x] Recover interface 2.2 and identify its origin.
+- [x] Create an isolated demo and portfolio documentation.
+- [x] Add the 24 files of version 18: `.gs`, HTML files and manifest.
+- [ ] Validate the full project in an acceptance spreadsheet.
+- [ ] Improve the panel of pending items by school and the list of authorised participants.
 
-Consulte [RECOVERY.md](docs/RECOVERY.md) para os critérios de conclusão e as limitações já identificadas. As verificações deste pacote não são testes de integração com Google Workspace.
+See [RECOVERY.md](docs/RECOVERY.md) for the completion criteria and known limitations. The checks in this package are not integration tests with Google Workspace.
 
-## Autoria e contexto
+## Author and context
 
-**Diego Vitor Lopes Gonçalves Souza** · Educação, desenvolvimento de software e automação de processos.
+**Diego Vitor Lopes Gonçalves Souza** · Education, software development and process automation.
 
-Projeto apresentado no contexto da atuação no Núcleo de Língua Inglesa do IEMA. Este repositório de portfólio não é um canal oficial de inscrição do programa. Não contém cadastros reais, termos, contatos de estudantes ou credenciais. A autorização de redistribuição do código institucional e a licença definitiva ainda devem ser definidas; nenhuma licença de terceiros é presumida.
+Presented in the context of work at IEMA's English Language Unit. This portfolio repository is not an official application channel for the programme. It contains no real records, consent forms, student contacts or credentials. Authorisation to redistribute the institutional code and the final licence are still to be defined; no third-party licence is assumed.
